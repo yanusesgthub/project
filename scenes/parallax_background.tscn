@@ -18,7 +18,7 @@ scale = Vector2(0.56225586, 0.419793)
 texture = ExtResource("1_bpahb")
 
 [node name="ParallaxLayer" type="ParallaxLayer" parent="." unique_id=814916432]
-motion_scale = Vector2(0.6, 1)
+motion_scale = Vector2(0.5, 1)
 motion_mirroring = Vector2(1150, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer" unique_id=623651075]
@@ -36,7 +36,7 @@ scale = Vector2(0.5620117, 0.6739974)
 texture = ExtResource("2_qs7dk")
 
 [node name="ParallaxLayer3" type="ParallaxLayer" parent="." unique_id=1974706942]
-motion_scale = Vector2(0.6, 1)
+motion_scale = Vector2(0.7, 1)
 motion_mirroring = Vector2(1150, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer3" unique_id=855931068]
@@ -45,7 +45,7 @@ scale = Vector2(0.5620117, 0.30659765)
 texture = ExtResource("3_2oy3k")
 
 [node name="ParallaxLayer4" type="ParallaxLayer" parent="." unique_id=646448267]
-motion_scale = Vector2(0.6, 1)
+motion_scale = Vector2(0.8, 1)
 motion_mirroring = Vector2(1150, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer4" unique_id=1379152043]
@@ -54,7 +54,7 @@ scale = Vector2(0.5620117, 0.38551098)
 texture = ExtResource("4_jy56r")
 
 [node name="ParallaxLayer5" type="ParallaxLayer" parent="." unique_id=875094724]
-motion_scale = Vector2(0.6, 1)
+motion_scale = Vector2(0.9, 1)
 motion_mirroring = Vector2(1150, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer5" unique_id=1934613748]

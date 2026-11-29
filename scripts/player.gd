@@ -7,7 +7,7 @@ var gravity_direction: int = 1 # 1 = Normal (Down), -1 = Inverted (Up)
 
 func _physics_process(delta: float) -> void:
 	# 1. Check for input to flip gravity (only works when touching a floor or ceiling)
-	if Input.is_action_just_pressed("switch_gravity") and (is_on_floor() or is_on_ceiling()):
+	if Input.is_action_just_pressed("ui_accept") and (is_on_floor() or is_on_ceiling()):
 		gravity_direction *= -1
 		scale.y *= -1 # Flips the character sprite upside down
 		
@@ -19,6 +19,6 @@ func _physics_process(delta: float) -> void:
 
 	# 3. Apply custom directional gravity
 	velocity.y += gravity_strength * gravity_direction * delta
-
+ 
 	# 4. Execute movement and collisions
 	move_and_slide()
