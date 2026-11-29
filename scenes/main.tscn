@@ -1,22 +1,17 @@
 [gd_scene format=3 uid="uid://155xx7s6y6ta"]
 
 [ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="1_o5qli"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_0wfyh"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_o8cqh"]
-size = Vector2(140, 130)
+[ext_resource type="PackedScene" uid="uid://bwb1vnlnu1de" path="res://scenes/moving_platform.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://c6lg4p87hw1jd" path="res://scenes/parallax_background.tscn" id="3_sugp2"]
 
 [node name="Main" type="Node2D" unique_id=1862136635]
 
+[node name="ParallaxBackground" parent="." unique_id=1378503500 instance=ExtResource("3_sugp2")]
+
+[node name="Moving Platform" parent="." unique_id=569105807 instance=ExtResource("2_0wfyh")]
+
 [node name="player" parent="." unique_id=778242065 instance=ExtResource("1_o5qli")]
-position = Vector2(209, 366)
+position = Vector2(37.000015, 586)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1092463641]
-position = Vector2(224, 441)
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=169032036]
-texture = ExtResource("2_0wfyh")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1800556138]
-position = Vector2(7, 3)
-shape = SubResource("RectangleShape2D_o8cqh")
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1655099473]
+position = Vector2(575, 330)

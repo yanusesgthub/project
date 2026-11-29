@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://c6lg4p87hw1jd"]
+
+[ext_resource type="Texture2D" uid="uid://cjcq4m7sdag2v" path="res://assets/images/_11_background.png" id="1_bpahb"]
+[ext_resource type="Texture2D" uid="uid://bj043t4l1yarf" path="res://assets/images/_07_huge_clouds.png" id="2_qs7dk"]
+[ext_resource type="Texture2D" uid="uid://3scevngn6vrm" path="res://assets/images/_08_clouds.png" id="3_2oy3k"]
+[ext_resource type="Texture2D" uid="uid://bu16lnbviuiyd" path="res://assets/images/_09_distant_clouds1.png" id="4_jy56r"]
+[ext_resource type="Texture2D" uid="uid://dvneypej7ch8" path="res://assets/images/_10_distant_clouds.png" id="5_11q5a"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cdfjv"]
+load_path = "res://.godot/imported/_05_hill1.png-8fc08a5ed4f8c372d08344f5f7531c97.ctex"
+
+[node name="ParallaxBackground" type="ParallaxBackground" unique_id=1378503500]
+metadata/_edit_vertical_guides_ = [1160.0]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1902003536]
+position = Vector2(576.25, 323.50003)
+scale = Vector2(0.56225586, 0.419793)
+texture = ExtResource("1_bpahb")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="." unique_id=814916432]
+motion_scale = Vector2(0.6, 1)
+motion_mirroring = Vector2(1150, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer" unique_id=623651075]
+position = Vector2(574.5, 125)
+scale = Vector2(0.5620117, 0.6739974)
+texture = SubResource("CompressedTexture2D_cdfjv")
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="." unique_id=1659755473]
+motion_scale = Vector2(0.6, 1)
+motion_mirroring = Vector2(1150, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer2" unique_id=2099270158]
+position = Vector2(574.5, 125)
+scale = Vector2(0.5620117, 0.6739974)
+texture = ExtResource("2_qs7dk")
+
+[node name="ParallaxLayer3" type="ParallaxLayer" parent="." unique_id=1974706942]
+motion_scale = Vector2(0.6, 1)
+motion_mirroring = Vector2(1150, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer3" unique_id=855931068]
+position = Vector2(574.5, 408.99997)
+scale = Vector2(0.5620117, 0.30659765)
+texture = ExtResource("3_2oy3k")
+
+[node name="ParallaxLayer4" type="ParallaxLayer" parent="." unique_id=646448267]
+motion_scale = Vector2(0.6, 1)
+motion_mirroring = Vector2(1150, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer4" unique_id=1379152043]
+position = Vector2(574.5, 348)
+scale = Vector2(0.5620117, 0.38551098)
+texture = ExtResource("4_jy56r")
+
+[node name="ParallaxLayer5" type="ParallaxLayer" parent="." unique_id=875094724]
+motion_scale = Vector2(0.6, 1)
+motion_mirroring = Vector2(1150, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer5" unique_id=1934613748]
+position = Vector2(574.5, 317)
+scale = Vector2(0.5620117, 0.4256145)
+texture = ExtResource("5_11q5a")
