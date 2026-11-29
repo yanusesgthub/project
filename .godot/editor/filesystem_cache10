@@ -1,3 +1,12 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1795132427
+::res://::1795735832
 icon.svg::CompressedTexture2D::1790880795757653::1795118705::1795131598::1::::<><><>0<>0<>1d558fff71561543e2cf7e0d300c3350<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+::res://assets/::1795718850
+::res://assets/player/::1795719050
+male_hero_template-jump.png::CompressedTexture2D::4431167979380767018::1795719050::1795719050::1::::<><><>0<>0<>72eb3f8f7bed02a2ee19e33ded722280<>res://.godot/imported/male_hero_template-jump.png-851b55406e5c77474f08b7b93096edf7.ctex::
+male_hero_template-run.png::CompressedTexture2D::4179080662657406328::1795719050::1795719050::1::::<><><>0<>0<>55f627cb2d282cc64f8510d7a15a0012<>res://.godot/imported/male_hero_template-run.png-c9b723a0ed287506c0e7fb19cbbb1d59.ctex::
+::res://scenes/::1795720425
+main.tscn::PackedScene::1888705108584480242::1795720425::0::1::::<><><>0<>0<><>::uid://be8qbmt0fe144::::res://scenes/player.tscn<>uid://4q335xxs2p::::res://icon.svg
+player.tscn::PackedScene::2736274442581612719::1795720400::0::1::::<><><>0<>0<><>::uid://b4eqxo0bx6ini::::res://assets/player/male_hero_template-jump.png<>uid://c3ubxpp10k6x6::::res://scripts/player.gd<>uid://b0sm33hsjo5pc::::res://assets/player/male_hero_template-run.png
+::res://scripts/::1795720006
+player.gd::GDScript::6779519146822360969::1795720006::0::1::::<>CharacterBody2D<><>0<>0<><>::
