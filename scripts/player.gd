@@ -1,8 +1,7 @@
 extends CharacterBody2D
 
-@export var move_speed: float = 400.0
 @export var gravity_strength: float = 1200.0
-
+@export var flip_boost: float = 500
 var gravity_direction: int = 1 # 1 = Normal (Down), -1 = Inverted (Up)
 
 func _physics_process(delta: float) -> void:
@@ -13,9 +12,9 @@ func _physics_process(delta: float) -> void:
 		
 		# Update Godot's internal "up" direction so is_on_floor() and is_on_ceiling() stay accurate
 		up_direction = Vector2(0, -gravity_direction)
+		
+		velocity.y = flip_boost * gravity_direction
 
-	# 2. Auto-move forward constantly
-	velocity.x = move_speed
 
 	# 3. Apply custom directional gravity
 	velocity.y += gravity_strength * gravity_direction * delta

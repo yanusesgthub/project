@@ -1,17 +1,27 @@
 [gd_scene format=3 uid="uid://155xx7s6y6ta"]
 
 [ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="1_o5qli"]
-[ext_resource type="PackedScene" uid="uid://bwb1vnlnu1de" path="res://scenes/moving_platform.tscn" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://blyusjbdydqg5" path="res://scripts/main.gd" id="1_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://c6lg4p87hw1jd" path="res://scenes/parallax_background.tscn" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://bwatukdsvwfww" path="res://scripts/platform_spawner.gd" id="5_tbgi4"]
 
 [node name="Main" type="Node2D" unique_id=1862136635]
+script = ExtResource("1_tbgi4")
 
 [node name="ParallaxBackground" parent="." unique_id=1378503500 instance=ExtResource("3_sugp2")]
 
-[node name="Moving Platform" parent="." unique_id=569105807 instance=ExtResource("2_0wfyh")]
-
 [node name="player" parent="." unique_id=778242065 instance=ExtResource("1_o5qli")]
-position = Vector2(37.000015, 586)
+position = Vector2(43, 591)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1655099473]
 position = Vector2(575, 330)
+
+[node name="PlatformSpawner" type="Node" parent="." unique_id=503855655]
+script = ExtResource("5_tbgi4")
+
+[node name="Timer" type="Timer" parent="PlatformSpawner" unique_id=1650857447]
+wait_time = 2.0
+autostart = true
+
+[node name="Marker2D" type="Marker2D" parent="PlatformSpawner" unique_id=899799891]
+position = Vector2(1161, 382)

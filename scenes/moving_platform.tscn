@@ -1,23 +1,24 @@
 [gd_scene format=3 uid="uid://bwb1vnlnu1de"]
 
-[ext_resource type="Texture2D" uid="uid://bs3dac44ha4md" path="res://assets/images/835d0538-ac19-11ed-b6e7-02420a000135.png" id="1_ms375"]
+[ext_resource type="Texture2D" uid="uid://fafk3xu086g2" path="res://assets/images/_01_ground.png" id="1_ms375"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o8cqh"]
 size = Vector2(3807, 173)
 
-[node name="Moving Platform" type="Node2D" unique_id=569105807]
+[node name="Moving Platform" type="ParallaxBackground" unique_id=361835030]
 metadata/_edit_horizontal_guides_ = [431.0]
 metadata/_edit_vertical_guides_ = [2300.0]
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=469454623]
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=287166713]
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1686279260]
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1686279260]
 texture_filter = 1
-position = Vector2(1161.2502, 576)
-scale = Vector2(3.8658326, 1)
+position = Vector2(1143.1531, 538.25)
+scale = Vector2(1.1183136, 0.14327297)
 texture = ExtResource("1_ms375")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=408052240]
-visible = false
+[node name="StaticBody2D" type="StaticBody2D" parent="Parallax2D" unique_id=469454623]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Parallax2D/StaticBody2D" unique_id=408052240]
 position = Vector2(1902, 698)
 shape = SubResource("RectangleShape2D_o8cqh")

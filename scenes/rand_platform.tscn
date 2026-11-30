@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bp4kng4chmml8"]
+
+[ext_resource type="PackedScene" uid="uid://bkvlnwvu5awj2" path="res://scenes/diffplatforms/plaform_a.tscn" id="1_rrm0p"]
+[ext_resource type="PackedScene" uid="uid://prc0d5nfhipy" path="res://scenes/diffplatforms/platform_b.tscn" id="2_fobsn"]
+[ext_resource type="PackedScene" uid="uid://c7dtfframum24" path="res://scenes/diffplatforms/platform_c.tscn" id="3_3v4ga"]
+[ext_resource type="PackedScene" uid="uid://cbbea5qhlhm3g" path="res://scenes/diffplatforms/platform_d.tscn" id="4_e8a2d"]
+
+[node name="RandPlatform" type="Area2D" unique_id=587916301]
+
+[node name="PlaformA" parent="." unique_id=1863920698 instance=ExtResource("1_rrm0p")]
+visible = false
+
+[node name="PlatformB" parent="." unique_id=1338502710 instance=ExtResource("2_fobsn")]
+
+[node name="PlatformC" parent="." unique_id=893783205 instance=ExtResource("3_3v4ga")]
+
+[node name="PlatformD" parent="." unique_id=1340303590 instance=ExtResource("4_e8a2d")]
