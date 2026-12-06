@@ -1,35 +1,24 @@
+extends Node2D
 
-extends Node
+var platform_scenes: Array[PackedScene] = [
+	preload("res://scenes/diffplatforms/platform_a.tscn"),
+	preload("res://scenes/diffplatforms/platform_b.tscn"),
+	preload("res://scenes/diffplatforms/platform_c.tscn"),
+	preload("res://scenes/diffplatforms/platform_d.tscn")
+]
 
-@export var RandPlatform: Array[PackedScene]
-@export var spawn_distance: float = 600.0
+var next_spawn_x: float = 1280.0
+var platform_width: float = 600.0 
 
-@onready var marker: Marker2D = $Marker2D
+func _process(_delta: float) -> void:
+	if %player and %player.position.x + 1280 > next_spawn_x - 600:
+		spawn_platform()
 
-
-func _ready() -> void:
-	pass
-
-
-func _on_timer_timeout() -> void:
-	# Make sure there are platforms available to spawn.
-	if RandPlatform.is_empty():
-		return
-
-	# Pick a random platform.
-	var random_platform: PackedScene = RandPlatform.pick_random()
-
-	# Create an instance of the selected platform.
-	var random_platform_instance: Node2D = random_platform.instantiate() as Node2D
-
-	if random_platform_instance == null:
-		return
-
-	# Add the platform to the scene.
-	add_child(random_platform_instance)
-
-	# Place the platform at the marker's global position.
-	random_platform_instance.global_position = marker.global_position
-
-	# Move the marker forward for the next platform.
-	marker.global_position.x += spawn_distance
+func spawn_platform() -> void:
+	var random_scene = platform_scenes.pick_random()
+	var platform_instance = random_scene.instantiate()
+	
+	platform_instance.position = Vector2(next_spawn_x, 500)
+	add_child(platform_instance)
+	
+	next_spawn_x += platform_width
