@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cohiqpndtgam"]
+
+[ext_resource type="Texture2D" uid="uid://dy8lrsddanmsm" path="res://assets/images/enemy.svg" id="1_7p1mj"]
+
+[node name="Enemy" type="Node2D" unique_id=1485253973]
+position = Vector2(592, 617)
+metadata/_edit_group_ = true
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=778774614]
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1802438194]
+texture = ExtResource("1_7p1mj")
