@@ -36,8 +36,7 @@ func _ready():
 	camera.position = cam_start
 	if FileAccess.file_exists("user://highscore.txt"):
 		var file = FileAccess.open("user://highscore.txt", FileAccess.READ)
-		if file != null:
-			best = int(file.get_as_text())
+		best = int(file.get_as_text())
 	var layer = CanvasLayer.new()
 	add_child(layer)
 	hud = Label.new()
@@ -87,7 +86,7 @@ func _physics_process(delta):
 		speed = 1050
 	player.run_speed = speed
 	spike_time -= delta
-	if int(elapsed * 10) >= 200 and spike_time <= 0:
+	if elapsed >= 20.0 and spike_time <= 0:
 		var top_spike = randf() < 0.5
 		spawn_spike(Vector2(camera.position.x + 780, 72 if top_spike else 576), top_spike)
 		spike_time = randf_range(2.0, 3.6)
@@ -122,17 +121,18 @@ func _physics_process(delta):
 	spawn_left -= delta
 	if spawn_left <= 0:
 		var top = randf() < 0.5
-		spawn_enemy(Vector2(camera.position.x + 690, 93 if top else 555), top, false)
+		spawn_enemy(Vector2(camera.position.x + 690, 93 if top else 555), top)
 		spawn_left = 4.0 - elapsed * 0.045
 		if spawn_left < 1.2:
 			spawn_left = 1.2
 
 	for shot in bullets.duplicate():
 		shot.position.x += (speed + 850) * delta
-
 		for enemy in targets.duplicate():
-			if abs(shot.position.x - enemy.position.x) < 40:
-				if abs(shot.position.y - enemy.position.y) < 45:
+			var distance_x = abs(shot.position.x - enemy.position.x)
+			var distance_y = abs(shot.position.y - enemy.position.y)
+			if distance_x < 40:
+				if distance_y < 45:
 					targets.erase(enemy)
 					enemy.queue_free()
 					bullets.erase(shot)
@@ -143,17 +143,12 @@ func _physics_process(delta):
 		var gravity = player.gravity_direction
 		var distance_y = (target.position.y - player.position.y) * gravity
 		var old_distance_y = (target.position.y - previous_player_position.y) * gravity
-		var armed = target.scale.x > 2.5
 		var hit_x = 41.0
 		var hit_y = 45.0
-		if armed:
-			hit_x += 60.0
-			hit_y += 65.0
-		
 		var close_x = absf(target.position.x - player.position.x) < hit_x
 		
 
-		if not armed and close_x and old_distance_y >= hit_y and distance_y <= hit_y and distance_y >= 0 and (player.position.y - previous_player_position.y) * gravity > 0:
+		if close_x and old_distance_y >= hit_y and distance_y <= hit_y and distance_y >= 0 and (player.position.y - previous_player_position.y) * gravity > 0:
 			player.velocity.y = -gravity * 850
 			kills += 1
 			targets.erase(target)
@@ -193,19 +188,9 @@ func make_sprite(texture: Texture2D, pos: Vector2, size: float) -> Sprite2D:
 	sprite.position = pos
 	return sprite
 	
-func spawn_enemy(pos: Vector2, top: bool, armed: bool):
-	var texture
-	if armed:
-		texture = shooter_textures.pick_random()
-	else:
-		texture = shooter_textures.pick_random()
-	var size = 2.0
-	if armed:
-		size = 3.0
-
-	if not armed:
-		pos.y += -15 if top else 15
-	var target = make_sprite(texture, pos, size)
+func spawn_enemy(pos: Vector2, top: bool):
+	var texture = shooter_textures.pick_random()
+	var target = make_sprite(texture, pos, 2.0)
 	target.flip_v = top
 	targets.append(target)
 
