@@ -1,15 +1,12 @@
 extends Node2D
 
-const player_start := Vector2(150, 555)
-const cam_start := Vector2(576, 324)
+const player_start = Vector2(150, 555)
+const cam_start = Vector2(576, 324)
 const SPIKE = preload("res://assets/arcade/spike.png")
 var spikes = []
 var spike_time = 3.0
 const ENEMY = preload("res://assets/arcade/enemy.svg")
 const BULLET = preload("res://assets/arcade/bullet.svg")
-const GUNNER = preload("res://assets/arcade/player.svg")
-const HOSTILE = preload("res://assets/arcade/platform.svg")
-var enemy_bullets = []
 var rails = []
 var speed: float = 300.0
 var elapsed = 0.0
@@ -21,7 +18,6 @@ var cooldown = 0.0
 var ammo = 15
 var reload_time = 0.0
 var previous_player_position = Vector2.ZERO
-var slime_textures = []
 var shooter_textures = []
 var targets = []
 var bullets = []
@@ -34,7 +30,6 @@ func _ready():
 	player.position = player_start
 	previous_player_position = player.position
 	for i in range(6):
-		slime_textures.append(load("res://assets/arcade/slime_%d.png" % i))
 		shooter_textures.append(load("res://assets/arcade/shooter_%d.png" % i))
 	make_rails()
 	$PlatformSpawner.update_platforms(camera.position.x)
@@ -74,7 +69,10 @@ func _input(event):
 	elif event.keycode == KEY_R and state == "playing":
 		start_reload()
 	elif event.keycode == KEY_ESCAPE and state in ["playing", "paused"]:
-		state = "paused" if state == "playing" else "playing"
+		if state == "playing":
+			state = "paused"
+		else:
+			state = "playing"
 		player.active = state == "playing"
 		$PlatformSpawner/Timer.paused = not player.active
 		message.text = "PAUSED\nESC to resume"
@@ -84,7 +82,9 @@ func _physics_process(delta):
 	if state != "playing":
 		return
 	elapsed += delta
-	speed = minf(1050, 330 + elapsed * 12)
+	speed = 330 + elapsed * 12
+	if speed > 1050:
+		speed = 1050
 	player.run_speed = speed
 	spike_time -= delta
 	if int(elapsed * 10) >= 200 and spike_time <= 0:
@@ -108,8 +108,9 @@ func _physics_process(delta):
 		player.velocity = Vector2.ZERO
 	cooldown -= delta
 	if reload_time > 0:
-		reload_time = maxf(0, reload_time - delta)
-		if reload_time == 0:
+		reload_time -= delta
+		if reload_time <= 0:
+			reload_time = 0
 			ammo = 15
 	if Input.is_physical_key_pressed(KEY_F) and cooldown <= 0 and reload_time == 0 and ammo > 0:
 		ammo -= 1
@@ -122,29 +123,35 @@ func _physics_process(delta):
 	if spawn_left <= 0:
 		var top = randf() < 0.5
 		spawn_enemy(Vector2(camera.position.x + 690, 93 if top else 555), top, false)
-		spawn_left = maxf(1.2, 4.0 - elapsed * 0.045)
+		spawn_left = 4.0 - elapsed * 0.045
+		if spawn_left < 1.2:
+			spawn_left = 1.2
+
 	for shot in bullets.duplicate():
 		shot.position.x += (speed + 850) * delta
-		if shot.position.x > camera.position.x + 750:
-			bullets.erase(shot)
-			shot.queue_free()
-			continue
-		for target in targets.duplicate():
-			if absf(shot.position.x - target.position.x) < float(target.get_meta("hit_x")) and absf(shot.position.y - target.position.y) < float(target.get_meta("hit_y")):
-				targets.erase(target)
-				target.queue_free()
-				bullets.erase(shot)
-				shot.queue_free()
-				kills += 1
-				break
+
+		for enemy in targets.duplicate():
+			if abs(shot.position.x - enemy.position.x) < 40:
+				if abs(shot.position.y - enemy.position.y) < 45:
+					targets.erase(enemy)
+					enemy.queue_free()
+					bullets.erase(shot)
+					shot.queue_free()
+					kills += 1
+					break
 	for target in targets.duplicate():
 		var gravity = player.gravity_direction
 		var distance_y = (target.position.y - player.position.y) * gravity
 		var old_distance_y = (target.position.y - previous_player_position.y) * gravity
-		var hit_x = float(target.get_meta("hit_x")) + 12
-		var hit_y = float(target.get_meta("hit_y")) + 15
+		var armed = target.scale.x > 2.5
+		var hit_x = 41.0
+		var hit_y = 45.0
+		if armed:
+			hit_x += 60.0
+			hit_y += 65.0
+		
 		var close_x = absf(target.position.x - player.position.x) < hit_x
-		var armed = target.get_meta("armed", false)
+		
 
 		if not armed and close_x and old_distance_y >= hit_y and distance_y <= hit_y and distance_y >= 0 and (player.position.y - previous_player_position.y) * gravity > 0:
 			player.velocity.y = -gravity * 850
@@ -161,23 +168,6 @@ func _physics_process(delta):
 			targets.erase(target)
 			target.queue_free()
 			continue
-		if armed and target.position.x < camera.position.x + 570 and target.position.x > player.position.x + 120:
-			var delay = float(target.get_meta("delay")) - delta
-			if delay <= 0:
-				var shot = make_sprite(HOSTILE, target.position - Vector2(50, 0), 3)
-				shot.set_meta("direction", (player.position - shot.position).normalized())
-				enemy_bullets.append(shot)
-				delay = 1.4
-			target.set_meta("delay", delay)
-	for shot in enemy_bullets.duplicate():
-		shot.position += shot.get_meta("direction") * 480 * delta
-		if absf(shot.position.x - player.position.x) < 48 and absf(shot.position.y - player.position.y) < 45:
-			player.take_damage()
-			enemy_bullets.erase(shot)
-			shot.queue_free()
-		elif absf(shot.position.x - camera.position.x) > 1000 or shot.position.y < 0 or shot.position.y > 648:
-			enemy_bullets.erase(shot)
-			shot.queue_free()
 	previous_player_position = player.position
 	update_hud()
 	if player.lives <= 0:
@@ -185,7 +175,9 @@ func _physics_process(delta):
 	queue_redraw()
 
 func spawn_spike(pos: Vector2, top: bool):
-	var spike_size = 3.0 if randf() < 0.65 else 5.0
+	var spike_size = 5.0
+	if randf() < 0.65:
+		spike_size = 3.0
 	var spike = make_sprite(SPIKE, pos, spike_size)
 	spike.flip_v = top
 	spikes.append(spike)
@@ -202,17 +194,19 @@ func make_sprite(texture: Texture2D, pos: Vector2, size: float) -> Sprite2D:
 	return sprite
 	
 func spawn_enemy(pos: Vector2, top: bool, armed: bool):
-	var texture = shooter_textures.pick_random() if armed else slime_textures.pick_random()
-	var size = 3.0 if armed else 2.0
+	var texture
+	if armed:
+		texture = shooter_textures.pick_random()
+	else:
+		texture = shooter_textures.pick_random()
+	var size = 2.0
+	if armed:
+		size = 3.0
 
 	if not armed:
 		pos.y += -15 if top else 15
 	var target = make_sprite(texture, pos, size)
-	target.set_meta("hit_x", 48.0 if armed else 29.0)
-	target.set_meta("hit_y", 50.0 if armed else 30.0)
-	target.set_meta("armed", armed)
 	target.flip_v = top
-	target.set_meta("delay", 0.8)
 	targets.append(target)
 
 func make_rails():
@@ -245,7 +239,8 @@ func end_game():
 	state = "over"
 	player.active = false
 	$PlatformSpawner/Timer.stop()
-	best = maxi(best, int(elapsed * 10))
+	if int(elapsed * 10) > best:
+		best = int(elapsed * 10)
 	var file = FileAccess.open("user://highscore.txt", FileAccess.WRITE)
 	if file != null:
 		file.store_string(str(best))
