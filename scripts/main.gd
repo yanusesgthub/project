@@ -12,12 +12,12 @@ var speed: float = 300.0
 var elapsed = 0.0
 var best = 0
 var kills = 0
+var bonus_points = 0
 var state = "menu"
 var spawn_left = 4.0
 var cooldown = 0.0
 var ammo = 15
 var reload_time = 0.0
-var previous_player_position = Vector2.ZERO
 var shooter_textures = []
 var targets = []
 var bullets = []
@@ -28,7 +28,6 @@ var message: Label
 
 func _ready():
 	player.position = player_start
-	previous_player_position = player.position
 	for i in range(6):
 		shooter_textures.append(load("res://assets/arcade/shooter_%d.png" % i))
 	make_rails()
@@ -86,7 +85,7 @@ func _physics_process(delta):
 		speed = 1050
 	player.run_speed = speed
 	spike_time -= delta
-	if elapsed >= 20.0 and spike_time <= 0:
+	if elapsed * 15 + bonus_points >= 200 and spike_time <= 0:
 		var top_spike = randf() < 0.5
 		spawn_spike(Vector2(camera.position.x + 780, 72 if top_spike else 576), top_spike)
 		spike_time = randf_range(2.0, 3.6)
@@ -138,32 +137,26 @@ func _physics_process(delta):
 					bullets.erase(shot)
 					shot.queue_free()
 					kills += 1
+					bonus_points += 10
 					break
+					
 	for target in targets.duplicate():
 		var gravity = player.gravity_direction
 		var distance_y = (target.position.y - player.position.y) * gravity
-		var old_distance_y = (target.position.y - previous_player_position.y) * gravity
 		var hit_x = 41.0
 		var hit_y = 45.0
 		var close_x = absf(target.position.x - player.position.x) < hit_x
-		
 
-		if close_x and old_distance_y >= hit_y and distance_y <= hit_y and distance_y >= 0 and (player.position.y - previous_player_position.y) * gravity > 0:
-			player.velocity.y = -gravity * 850
-			kills += 1
-			targets.erase(target)
-			target.queue_free()
-			continue
 		if close_x and absf(distance_y) < hit_y:
 			player.take_damage()
 			targets.erase(target)
 			target.queue_free()
 			continue
+
 		if target.position.x < camera.position.x - 700:
 			targets.erase(target)
 			target.queue_free()
 			continue
-	previous_player_position = player.position
 	update_hud()
 	if player.lives <= 0:
 		end_game()
@@ -211,24 +204,25 @@ func start_reload():
 		reload_time = 1.5
 
 func update_hud():
-	hud.text = "Score: %d    Lives: %d    Kills: %d    Best: %d" % [int(elapsed * 10), player.lives, kills, best]
+	hud.text = "Score: %d    Lives: %d    Kills: %d    Best: %d" % [int(elapsed * 15 + bonus_points), player.lives, kills, best]
 	hud.text += "    Ammo: %d/15" % ammo
 	if reload_time > 0:
 		hud.text += "  RELOADING %.1fs" % reload_time
-	elif elapsed * 10 >= 350:
+	if elapsed * 15 + bonus_points >= 400:
 		hud.text += "    PLATFORM SPIKES"
-
+	elif elapsed * 15 + bonus_points >= 200:
+		hud.text += "    SPIKES"
 func end_game():
 	state = "over"
 	player.active = false
 	$PlatformSpawner/Timer.stop()
-	if int(elapsed * 10) > best:
-		best = int(elapsed * 10)
+	if int(elapsed * 15 + bonus_points) > best:
+		best = int(elapsed * 15 + bonus_points)
 	var file = FileAccess.open("user://highscore.txt", FileAccess.WRITE)
 	if file != null:
 		file.store_string(str(best))
 	update_hud()
-	message.text = "GAME OVER\nScore: %d | Best: %d\nR to restart" % [int(elapsed * 10), best]
+	message.text = "G-DASH ARCADE\nENTER to start | SPACE to flip | F to shoot | R to reload\nESC to pause | Spikes at 200 | Platform Spikes at 400"
 	message.show()
 
 func _draw():

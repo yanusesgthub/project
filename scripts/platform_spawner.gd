@@ -9,7 +9,6 @@ const TILE = preload("res://assets/images/tilemap/+unFZg.png")
 
 func _ready():
 	timer.stop()
-	# Distance-based spawning keeps gaps consistent as speed increases.
 
 func update_platforms(camera_x: float):
 	while next_x < camera_x + 1400:
@@ -32,7 +31,6 @@ func _spawn_platform():
 	collision.shape = shape
 	collision.position = Vector2(width / 2.0, 0)
 	platform.add_child(collision)
-	# Reuse the original tile atlas, with a solid collision rectangle.
 	for i in range(int(width / 48.0)):
 		var tile = Sprite2D.new()
 		tile.texture = TILE
@@ -44,14 +42,9 @@ func _spawn_platform():
 		platform.add_child(tile)
 	spawned.append(platform)
 	var main = get_parent()
-	#if main.elapsed * 10 >= 350 and randf() < 0.55:
-		#var spike_x = next_x + 48
-		#main.spawn_spike(Vector2(spike_x, y - 36), false)
-		#if randf() < 0.35:
-			#main.spawn_spike(Vector2(next_x + width - 48, y + 36), true)
-	#if main.elapsed * 10 >= 500 and randf() < 0.65:
-		#main.spawn_enemy(Vector2(next_x + width / 2.0, y - 60), false, true)
-	#elif main.elapsed * 10 >= 50 and randf() < (0.12 if main.elapsed * 10 < 350 else 0.22):
-		#var top = randf() < 0.5
-		#main.spawn_enemy(Vector2(next_x + width / 2.0, y + 60 if top else y - 60), top, false)
+	if (main.elapsed * 15 + main.bonus_points) >= 400 and randf() < 0.55:
+		var spike_x = next_x + 48
+		main.spawn_spike(Vector2(spike_x, y - 36), false)
+		if randf() < 0.35:
+			main.spawn_spike(Vector2(next_x + width - 48, y + 36), true)
 	next_x += width + randf_range(260, 460)
