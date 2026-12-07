@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://blyusjbdydqg5" path="res://scripts/main.gd" id="1_tbgi4"]
+[ext_resource type="Script" uid="uid://8s32fcrtxxxf" path="res://scenes/label.gd" id="2_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://c6lg4p87hw1jd" path="res://scenes/parallax_background.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://bwatukdsvwfww" path="res://scripts/platform_spawner.gd" id="5_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://bp4kng4chmml8" path="res://scenes/rand_platform.tscn" id="5_tefeu"]
@@ -273,6 +274,14 @@ sources/0 = SubResource("TileSetAtlasSource_o6xl0")
 
 [node name="Main" type="Node2D" unique_id=1862136635]
 script = ExtResource("1_tbgi4")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1167310012]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=323359889]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 40
+script = ExtResource("2_o6xl0")
 
 [node name="ParallaxBackground" parent="." unique_id=1378503500 instance=ExtResource("3_sugp2")]
 
