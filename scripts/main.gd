@@ -54,7 +54,7 @@ func _ready():
 	message.add_theme_color_override("font_outline_color", Color.BLACK)
 	message.add_theme_constant_override("outline_size", 12)
 	layer.add_child(message)
-	message.text = "G-DASH ARCADE\nENTER to start | SPACE to flip | F to shoot | R to reload\nESC to pause | Spikes at 200 | Armed enemies at 500"
+	message.text = "G-DASH ARCADE\nENTER to start | SPACE to flip | F to shoot | R to reload\nESC to pause | Spikes at 200"
 	update_hud()
 
 func _input(event):
@@ -230,8 +230,6 @@ func update_hud():
 	hud.text += "    Ammo: %d/15" % ammo
 	if reload_time > 0:
 		hud.text += "  RELOADING %.1fs" % reload_time
-	if elapsed * 10 >= 500:
-		hud.text += "    ARMED ENEMIES"
 	elif elapsed * 10 >= 350:
 		hud.text += "    PLATFORM SPIKES"
 
