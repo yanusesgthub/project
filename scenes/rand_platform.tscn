@@ -1,13 +1,10 @@
 [gd_scene format=3 uid="uid://bp4kng4chmml8"]
 
-[ext_resource type="PackedScene" uid="uid://bkvlnwvu5awj2" path="res://scenes/diffplatforms/plaform_a.tscn" id="1_rrm0p"]
 [ext_resource type="PackedScene" uid="uid://prc0d5nfhipy" path="res://scenes/diffplatforms/platform_b.tscn" id="2_fobsn"]
 [ext_resource type="PackedScene" uid="uid://c7dtfframum24" path="res://scenes/diffplatforms/platform_c.tscn" id="3_3v4ga"]
 [ext_resource type="PackedScene" uid="uid://cbbea5qhlhm3g" path="res://scenes/diffplatforms/platform_d.tscn" id="4_e8a2d"]
 
 [node name="RandPlatform" type="StaticBody2D" unique_id=1582040101]
-
-[node name="PlatformA" parent="." unique_id=1863920698 instance=ExtResource("1_rrm0p")]
 
 [node name="PlatformB" parent="." unique_id=1338502710 instance=ExtResource("2_fobsn")]
 

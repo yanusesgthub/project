@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b7v6mcgxfmdra"]
+
+[ext_resource type="Texture2D" uid="uid://c0gw3r3eosr7y" path="res://assets/images/platform.svg" id="1_7ukg5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o8cqh"]
+size = Vector2(63, 38)
+
+[node name="Obstacle" type="Node2D" unique_id=128196323]
+position = Vector2(854, 627)
+metadata/_edit_group_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1607415854]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1077842574]
+texture = ExtResource("1_7ukg5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=79859561]
+position = Vector2(0.5, 1)
+shape = SubResource("RectangleShape2D_o8cqh")
