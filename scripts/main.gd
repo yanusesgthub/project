@@ -97,7 +97,7 @@ func _physics_process(delta):
 	speed = minf(1050, 330 + elapsed * 12)
 	player.run_speed = speed
 	spike_time -= delta
-	if spike_time <= 0:
+	if int(elapsed * 10) >= 200 and spike_time <= 0:
 		var top_spike = randf() < 0.5
 		spawn_spike(Vector2(camera.position.x + 780, 72 if top_spike else 576), top_spike)
 		spike_time = randf_range(2.0, 3.6)
