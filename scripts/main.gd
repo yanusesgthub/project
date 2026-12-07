@@ -3,14 +3,14 @@ extends Node2D
 const player_start := Vector2(150, 555)
 const cam_start := Vector2(576, 324)
 const SPIKE = preload("res://assets/arcade/spike.png")
-var spikes: Array[Sprite2D] = []
+var spikes = []
 var spike_time = 3.0
 const ENEMY = preload("res://assets/arcade/enemy.svg")
 const BULLET = preload("res://assets/arcade/bullet.svg")
 const GUNNER = preload("res://assets/arcade/player.svg")
 const HOSTILE = preload("res://assets/arcade/platform.svg")
-var enemy_bullets: Array[Sprite2D] = []
-var rails: Array[StaticBody2D] = []
+var enemy_bullets = []
+var rails = []
 var speed: float = 300.0
 var elapsed = 0.0
 var best = 0
@@ -23,10 +23,8 @@ var reload_time = 0.0
 var previous_player_position = Vector2.ZERO
 var slime_textures = []
 var shooter_textures = []
-var targets: Array[Sprite2D] = []
-var bullets: Array[Sprite2D] = []
-var audio: AudioStreamPlayer
-var sounds = {}
+var targets = []
+var bullets = []
 var hud: Label
 var message: Label
 @onready var player = $player
@@ -41,18 +39,10 @@ func _ready():
 	make_rails()
 	$PlatformSpawner.update_platforms(camera.position.x)
 	camera.position = cam_start
-	player.flipped.connect(func(): sound("flip"))
-	player.damaged.connect(func(): sound("hit"))
 	if FileAccess.file_exists("user://highscore.txt"):
 		var file = FileAccess.open("user://highscore.txt", FileAccess.READ)
 		if file != null:
 			best = int(file.get_as_text())
-	audio = AudioStreamPlayer.new()
-	add_child(audio)
-	sounds["shoot"] = tone(740, 0.07, 0.16)
-	sounds["flip"] = tone(390, 0.12, 0.18)
-	sounds["hit"] = tone(100, 0.22, 0.35)
-	sounds["kill"] = tone(950, 0.12, 0.2)
 	var layer = CanvasLayer.new()
 	add_child(layer)
 	hud = Label.new()
@@ -126,7 +116,6 @@ func _physics_process(delta):
 		var shot = make_sprite(BULLET, player.position + Vector2(50, 0), 3)
 		bullets.append(shot)
 		cooldown = 0.23
-		sound("shoot")
 		if ammo == 0:
 			start_reload()
 	spawn_left -= delta
@@ -147,7 +136,6 @@ func _physics_process(delta):
 				bullets.erase(shot)
 				shot.queue_free()
 				kills += 1
-				sound("kill")
 				break
 	for target in targets.duplicate():
 		var gravity = player.gravity_direction
@@ -161,7 +149,6 @@ func _physics_process(delta):
 		if not armed and close_x and old_distance_y >= hit_y and distance_y <= hit_y and distance_y >= 0 and (player.position.y - previous_player_position.y) * gravity > 0:
 			player.velocity.y = -gravity * 850
 			kills += 1
-			sound("kill")
 			targets.erase(target)
 			target.queue_free()
 			continue
@@ -271,21 +258,3 @@ func _draw():
 	for y in [48.0, 600.0]:
 		draw_rect(Rect2(x - 700, y - 5, 1400, 10), Color("243c50"))
 		draw_line(Vector2(x - 700, y), Vector2(x + 700, y), Color("56e6df"), 3)
-
-func tone(hz: float, duration: float, volume: float) -> AudioStreamWAV:
-	var wav = AudioStreamWAV.new()
-	wav.format = AudioStreamWAV.FORMAT_16_BITS
-	wav.mix_rate = 22050
-	var data = PackedByteArray()
-	var count = int(duration * wav.mix_rate)
-	data.resize(count * 2)
-	for i in range(count):
-		var t = float(i) / wav.mix_rate
-		var sample = sin(TAU * hz * t) * (1.0 - float(i) / count) * volume
-		data.encode_s16(i * 2, int(sample * 32767))
-	wav.data = data
-	return wav
-
-func sound(which: String):
-	audio.stream = sounds[which]
-	audio.play()
