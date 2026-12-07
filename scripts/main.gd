@@ -204,13 +204,15 @@ func spawn_spike(pos: Vector2, top: bool):
 
 func make_sprite(texture: Texture2D, pos: Vector2, size: float) -> Sprite2D:
 	var sprite = Sprite2D.new()
+	if texture == null:
+		texture = ENEMY  
 	sprite.texture = texture
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sprite.scale = Vector2(size, size)
 	add_child(sprite)
 	sprite.position = pos
 	return sprite
-
+	
 func spawn_enemy(pos: Vector2, top: bool, armed: bool):
 	var texture = shooter_textures.pick_random() if armed else slime_textures.pick_random()
 	var size = 3.0 if armed else 2.0
