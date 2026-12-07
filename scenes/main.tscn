@@ -23,7 +23,7 @@ script = ExtResource("2_o6xl0")
 position = Vector2(43, 591)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1655099473]
-position = Vector2(575, 330)
+position = Vector2(584, 332)
 
 [node name="PlatformSpawner" type="Node" parent="." unique_id=1331924568]
 script = ExtResource("5_tbgi4")

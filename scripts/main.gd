@@ -69,7 +69,7 @@ func _ready():
 	message.add_theme_color_override("font_outline_color", Color.BLACK)
 	message.add_theme_constant_override("outline_size", 12)
 	layer.add_child(message)
-	message.text = "G-DASH ARCADE\nENTER to start | SPACE to flip | F to shoot | R to reload\nESC to pause | Spikes at 350 | Armed enemies at 500"
+	message.text = "G-DASH ARCADE\nENTER to start | SPACE to flip | F to shoot | R to reload\nESC to pause | Spikes at 200 | Armed enemies at 500"
 	update_hud()
 
 func _input(event):
@@ -107,7 +107,7 @@ func _physics_process(delta):
 			spike.queue_free()
 		elif absf(spike.position.x - player.position.x) < 48 and absf(spike.position.y - player.position.y) < 48:
 			player.take_damage()
-	# Camera keeps moving even if the player hits the side of a platform.
+
 	camera.position.x += speed * delta
 	for rail in rails:
 		rail.position.x = camera.position.x
@@ -157,7 +157,7 @@ func _physics_process(delta):
 		var hit_y = float(target.get_meta("hit_y")) + 15
 		var close_x = absf(target.position.x - player.position.x) < hit_x
 		var armed = target.get_meta("armed", false)
-		# Stomp only when moving toward the slime from its exposed side.
+
 		if not armed and close_x and old_distance_y >= hit_y and distance_y <= hit_y and distance_y >= 0 and (player.position.y - previous_player_position.y) * gravity > 0:
 			player.velocity.y = -gravity * 850
 			kills += 1
@@ -198,7 +198,8 @@ func _physics_process(delta):
 	queue_redraw()
 
 func spawn_spike(pos: Vector2, top: bool):
-	var spike = make_sprite(SPIKE, pos, 3)
+	var spike_size = 3.0 if randf() < 0.65 else 5.0
+	var spike = make_sprite(SPIKE, pos, spike_size)
 	spike.flip_v = top
 	spikes.append(spike)
 
@@ -216,7 +217,7 @@ func make_sprite(texture: Texture2D, pos: Vector2, size: float) -> Sprite2D:
 func spawn_enemy(pos: Vector2, top: bool, armed: bool):
 	var texture = shooter_textures.pick_random() if armed else slime_textures.pick_random()
 	var size = 3.0 if armed else 2.0
-	# Keep smaller slimes resting on the same surface.
+
 	if not armed:
 		pos.y += -15 if top else 15
 	var target = make_sprite(texture, pos, size)
